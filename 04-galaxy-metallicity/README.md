@@ -20,12 +20,14 @@ python -m pytest
 ```
 
 ## Results
-Running the script saves figures to `figures/`.
+![BPT diagram](figures/1_bpt.png)
+![Mass-metallicity relation](figures/2_mass_metallicity.png)
+![Star formation split](figures/3_star_formation.png)
 
+Numbers are in [`results/summary.txt`](results/summary.txt).
 
-Numbers are written to `results/summary.txt`.
-
-**Notebook result (4,990 galaxies before the star-forming cut, O3N2):** below about 10^9.7 solar masses, faster star formers had lower median oxygen abundance.
+- **At low mass, faster star formers have lower oxygen abundance under both calibrations** (by about 0.05 to 0.12 dex below 10^9.5 solar masses).
+- **At high mass, the calibrations disagree.** O3N2 shows a small reversal (up to +0.05 dex), but N2 shows almost no difference. I therefore do not claim a reversal.
 
 ## Limitations
 - The sample is pseudo-random and limited to galaxies with clearly detected lines.
