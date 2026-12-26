@@ -1,0 +1,30 @@
+Galaxies downloaded: 4990
+Star-forming galaxies: 3875
+top: 8.876 +/- 0.014
+turnover: 9.493 +/- 0.058
+steepness: 0.524 +/- 0.021
+Residual scatter: 0.097 dex
+
+O3N2: faster minus slower median O/H
+  mass 8.62: -0.109
+  mass 8.88: -0.115
+  mass 9.12: -0.089
+  mass 9.38: -0.088
+  mass 9.62: -0.074
+  mass 9.88: -0.016
+  mass 10.12: +0.012
+  mass 10.38: +0.020
+  mass 10.62: +0.036
+  mass 10.88: +0.049
+
+N2: faster minus slower median O/H
+  mass 8.62: -0.087
+  mass 8.88: -0.083
+  mass 9.12: -0.060
+  mass 9.38: -0.054
+  mass 9.62: -0.038
+  mass 9.88: -0.016
+  mass 10.12: -0.010
+  mass 10.38: +0.001
+  mass 10.62: -0.009
+  mass 10.88: +0.001

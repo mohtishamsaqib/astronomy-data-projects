@@ -1,0 +1,3 @@
+The archive web interface is performing poorly and recovery investigations are ongoing. Please consider using programmatic access: https://www.cosmos.esa.int/web/gaia-users/archive/programmatic-access
+INFO: Query finished. [astroquery.utils.tap.core]
+1325 stars plotted

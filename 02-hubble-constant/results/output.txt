@@ -1,0 +1,2 @@
+H0 (least squares): 72.4
+H0 (median v/d):    73.2
