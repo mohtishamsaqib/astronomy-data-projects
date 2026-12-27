@@ -12,7 +12,7 @@ stricter lines (S/N 10, 5): 489 JWST, 5170 SDSS
   mass 10.75: gap -0.035 +/- 0.024
 
 looser lines (S/N 3, 2): 856 JWST, 5534 SDSS
-  mass 8.75: gap -0.144 +/- 0.033
+  mass 8.75: gap -0.144 +/- 0.034
   mass 9.25: gap -0.193 +/- 0.025
   mass 9.75: gap -0.195 +/- 0.020
   mass 10.25: gap -0.105 +/- 0.018
@@ -32,8 +32,8 @@ looser black hole cut: 692 JWST, 5851 SDSS
   mass 10.25: gap -0.103 +/- 0.020
   mass 10.75: gap -0.047 +/- 0.025
 
-fit nearby: top 8.81, turnover 9.30, steepness 0.42
+fit nearby: O/H = 8.55 at mass 9.5, 8.69 at mass 10.5
 
-fit z 1.5-2.0: top 16.03, turnover 41.39, steepness 0.24
+fit z 1.5-2.0: O/H = 8.39 at mass 9.5, 8.63 at mass 10.5
 
-fit z 2.0-2.6: top 16.76, turnover 46.41, steepness 0.23
+fit z 2.0-2.6: O/H = 8.35 at mass 9.5, 8.58 at mass 10.5
