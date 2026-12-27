@@ -6,7 +6,6 @@ import numpy as np
 from astropy.table import Table
 from astropy.utils.data import download_file
 from matplotlib.colors import LinearSegmentedColormap
-from scipy.optimize import curve_fit
 from scipy.stats import gaussian_kde
 
 HERE = Path(__file__).parent
@@ -61,10 +60,6 @@ def binned(mass, oh, rng, minimum=20):
             med[i] = np.median(v)
             err[i] = np.std(np.median(rng.choice(v, (1000, len(v))), axis=1))
     return med, err
-
-
-def curve(m, top, turn, steep):
-    return top - np.log10(1 + 10 ** (-steep * (m - turn)))
 
 
 def load_jwst():
@@ -160,11 +155,12 @@ def main():
                                   ("z 1.5-2.0", m[z < 2], oh[z < 2], "teal"),
                                   ("z 2.0-2.6", m[z >= 2], oh[z >= 2], "purple")]:
         use = (mm > 8.6) & (mm < 11)
-        best, _ = curve_fit(curve, mm[use], yy[use], p0=[8.7, 9.3, 0.6], maxfev=20000)
+        fit = np.polyfit(mm[use], yy[use], 2)   # smooth quadratic, data range only
         med, err = binned(mm, yy, rng)
         ax.errorbar(mids, med, 2 * err, fmt="o", color=colour, capsize=3)
-        ax.plot(grid, curve(grid, *best), color=colour, label=label)
-        lines.append(f"\nfit {label}: top {best[0]:.2f}, turnover {best[1]:.2f}, steepness {best[2]:.2f}")
+        ax.plot(grid, np.polyval(fit, grid), color=colour, label=label)
+        lines.append(f"\nfit {label}: O/H = {np.polyval(fit, 9.5):.2f} at mass 9.5, "
+                     f"{np.polyval(fit, 10.5):.2f} at mass 10.5")
     ax.set(xlabel="log stellar mass", ylabel="12 + log(O/H), N2")
     ax.legend()
     fig.savefig(figures / "3_fits_by_epoch.png", dpi=200, bbox_inches="tight")
