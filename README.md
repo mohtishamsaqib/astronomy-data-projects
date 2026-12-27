@@ -8,6 +8,8 @@ Python projects using public astronomical data.
 | 03-star-cluster | What does the Pleiades look like on an HR diagram? | Gaia DR3 |
 | 04-galaxy-metallicity | Do busier galaxies have less oxygen? | SDSS DR17 |
 | 05-manga-gradients | Do oxygen gradients change with galaxy mass? | MaNGA DR17 |
+| 06-jwst-early-galaxies | Did galaxies 10 billion years ago have less oxygen? | JWST (DJA), SDSS |
+| 07-galaxy-clocks | What limits how fast galaxies make stars? | Toy models |
 
 ## Setup
 ```bash

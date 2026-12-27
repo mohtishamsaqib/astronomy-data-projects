@@ -8,7 +8,7 @@ permissions:
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     env:
       MPLBACKEND: Agg
     steps:
@@ -22,7 +22,7 @@ jobs:
           failed=0
           run() {  # folder, log name, command
             mkdir -p "$1/results"
-            (cd "$1" && timeout 600 ${@:3}) > "$1/results/$2.txt" 2>&1 || { failed=1; echo "FAILED: $1 $2"; }
+            (cd "$1" && timeout 900 ${@:3}) > "$1/results/$2.txt" 2>&1 || { failed=1; echo "FAILED: $1 $2"; }
             cat "$1/results/$2.txt"
           }
           run 01-exoplanet-transit output python transit.py
@@ -31,6 +31,9 @@ jobs:
           run 04-galaxy-metallicity tests python -m pytest -q
           run 04-galaxy-metallicity output python analysis.py
           run 05-manga-gradients tests python -m pytest -q
+          run 06-jwst-early-galaxies output python jwst.py
+          run 07-galaxy-clocks tests python -m pytest -q
+          run 07-galaxy-clocks output python clocks.py
           exit $failed
       - name: Save figures and logs
         if: always()
